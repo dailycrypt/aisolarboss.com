@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.0.0 — 2026-10-30 · Rooftop Solar PPA relaunch (homepage)
+
+The homepage now sells the PPA offer from the Oct 2026 briefing deck: ₱0 upfront, pay per kWh 25% below the utility rate (homes 15%), title transfers after the term.
+
+- **Hero:** procedural canvas render of a Laguna warehouse roof (`assets/js/roof.js`). Scroll lays ~2,400 panels onto the roof while the sun rises; a HUD counts kWp. Replaces the WebGL sun on the home page.
+- **Signature, the Bill Splitter (`#split`):** visitor sets a monthly bill per segment; a receipt splits it into grid / us / yours-to-keep, the "keep" strip tears off, and a second roof render fills to the system size. CTA carries `seg`, `bill`, `kwp` to /contact/, which pre-fills the brief.
+- **Model:** 1,330 kWh/kWp/yr, +2%/yr escalator, 0.5%/yr degradation; reproduces the deck's commercial and industrial customer savings within 1–2%.
+- New acts: Why now (sourced ledger), The deal (three-party flow), sample roofs rail, contract terms, engineer, capital-partner band (no returns published).
+- Contact form: new `ppa` and `capital` options; prefill from the splitter. "Solar PPA" link added to every page's nav.
+
 ## v1.0.0 — 2026-07-09 · Initial build + two iteration passes
 
 ### Build

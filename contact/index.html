@@ -25,6 +25,7 @@
       </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="navMenu">Menu</button>
       <ul class="nav-menu" id="navMenu">
+        <li><a href="/#split">Solar PPA</a></li>
         <li><a href="/work/">Work</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/guide/">Guide</a></li>
@@ -79,7 +80,9 @@
             <div class="field">
               <label for="f-tier">Interested in</label>
               <select id="f-tier" name="tier">
+                <option value="ppa">Solar PPA: ₱0-upfront rooftop solar</option>
                 <option value="unsure">Not sure yet — advise me</option>
+                <option value="capital">Capital partner: investor briefing</option>
                 <option value="recon">Recon — 2-week X-ray</option>
                 <option value="blueprint">Blueprint — bankable plan</option>
                 <option value="command">Command — fractional energy boss</option>
@@ -152,6 +155,13 @@
       const t = p.get('tier');
       const sel = document.getElementById('f-tier');
       if (t && sel && [...sel.options].some(o => o.value === t)) sel.value = t;
+      /* Prefill from the Bill Splitter: ?seg=&bill=&kwp= */
+      const bill = +p.get('bill'), kwp = +p.get('kwp'), seg = p.get('seg');
+      const fac = document.getElementById('f-facility');
+      if (fac && bill > 0 && seg) {
+        const label = { home: 'Home', commercial: 'Commercial', industrial: 'Industrial' }[seg] || 'Site';
+        fac.value = label + ', about ₱' + bill.toLocaleString('en-PH') + '/month' + (kwp ? ', splitter estimate ~' + kwp + ' kWp' : '');
+      }
       if (p.get('sent') === '1') {
         const n = document.getElementById('sent-note');
         if (n) n.hidden = false;

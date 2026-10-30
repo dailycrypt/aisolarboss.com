@@ -41,7 +41,20 @@
   let lenis = null;
   if (!reduced && typeof window.Lenis !== 'undefined') {
     lenis = new window.Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true });
+    window.__lenis = lenis;
     lenis.on('scroll', (e) => onScrollHead(e.scroll));
+    /* In-page anchors glide through Lenis instead of jumping */
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"], a[href^="/#"]');
+      if (!a) return;
+      const hash = a.getAttribute('href').replace(/^\//, '');
+      if (a.getAttribute('href').startsWith('/#') && location.pathname !== '/') return;
+      const target = hash.length > 1 && document.querySelector(hash);
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: -10 });
+      history.replaceState(null, '', hash);
+    });
     if (hasGSAP && window.ScrollTrigger) {
       lenis.on('scroll', window.ScrollTrigger.update);
       window.gsap.ticker.add((t) => lenis.raf(t * 1000));
