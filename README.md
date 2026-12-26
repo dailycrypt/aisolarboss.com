@@ -23,7 +23,8 @@ Because there is no build step, the repository **is** the deployable artifact.
 /guide/ai-energy-audits/
 /guide/ra-11285/
 /guide/solar-feasibility/
-/contact/               Brief form (FormSubmit) + direct email
+/contact/               Brief form (saved to the Base44 lead inbox) + direct email
+/proposal/              PPA proposal form and two-page PDF
 /404.html
 /assets/css/main.css    Design system ("Carbon & Flare")
 /assets/js/main.js      Interaction layer (Lenis, GSAP, cursor, reveals)
@@ -74,7 +75,7 @@ No build step — upload the repo contents as-is.
 
 | Item | Where | Note |
 |---|---|---|
-| Contact form email | `contact/index.html` (`formsubmit.co/...`) | Currently `hello@aisolarboss.com`. Create the mailbox, then submit the form once and click FormSubmit's activation email. |
+| Lead inbox and bill reading | `contact/index.html`, `assets/js/ppa-model.js` | Both use the Base44 app at `ai-solar-boss-a5cb5d25.base44.app`. If its address changes, update these two files. |
 | Indicative pricing | `index.html`, `pricing/index.html` | `from ₱95K` / `from ₱480K` are placeholders — set your real floors. |
 | Stats & case figures | `index.html`, `work/index.html` | Marked as representative; replace with your actual engagement numbers as they accrue. |
 | OG image | all pages | No raster OG image yet; add a 1200×630 `og.png` and `<meta property="og:image">` when convenient. |

@@ -56,18 +56,13 @@
   }
 
   /* ================= ACT 3 · Bill splitter ================= */
-  const YIELD = 1330;          /* kWh per kWp per year, Philippine rooftop */
-  const GROWTH = 1.02 * 0.995; /* +2%/yr price escalator, 0.5%/yr degradation */
-  const SEG = {
-    home:       { ppa: 10.23, disc: 0.15, term: 15, cov: 0.6,  maxKwp: 15,   bill: [3000, 60000, 12000],         drawMax: 15,   round: 0.5 },
-    commercial: { ppa: 9.29,  disc: 0.25, term: 10, cov: 0.35, maxKwp: 1000, bill: [150000, 10000000, 1200000], drawMax: 1000, round: 5 },
-    industrial: { ppa: 7.85,  disc: 0.25, term: 10, cov: 0.30, maxKwp: 3000, bill: [1000000, 40000000, 3500000], drawMax: 1400, round: 5 },
-  };
+  const { SEG, YIELD, model, kwpText } = window.PPA;
   const $ = (id) => document.getElementById(id);
   const range = $('billRange');
   const segBtns = [...document.querySelectorAll('.seg [data-seg]')];
   let seg = 'commercial';
   let bill = SEG[seg].bill[2];
+  let rate = null;             /* ₱/kWh from the visitor's own bill, once read */
   let mini = null, miniFill = 0, miniTarget = 0, miniRaf = 0;
 
   const toPos = (b, s) => { const [lo, hi] = SEG[s].bill; return Math.round(1000 * Math.log(b / lo) / Math.log(hi / lo)); };
@@ -77,23 +72,6 @@
     const step = raw < 20000 ? 500 : raw < 200000 ? 5000 : raw < 2e6 ? 25000 : 100000;
     return Math.round(raw / step) * step;
   };
-
-  function model(s, b) {
-    const S = SEG[s];
-    const util = S.ppa / (1 - S.disc);
-    const save = util - S.ppa;
-    const kwhMo = b / util;
-    let kwp = (S.cov * kwhMo * 12) / YIELD;
-    const capped = kwp > S.maxKwp;
-    kwp = Math.min(kwp, S.maxKwp);
-    kwp = Math.max(S.round, Math.round(kwp / S.round) * S.round);
-    const solarMo = (kwp * YIELD) / 12;
-    const keep = solarMo * save;
-    const us = solarMo * S.ppa;
-    const grid = Math.max(0, b - solarMo * util);
-    const termSave = solarMo * 12 * save * (Math.pow(GROWTH, S.term) - 1) / (GROWTH - 1);
-    return { kwp, keep, us, grid, termSave, capped, total: grid + us, util };
-  }
 
   function animateMini() {
     cancelAnimationFrame(miniRaf);
@@ -110,9 +88,10 @@
   function render() {
     if (!range) return;
     const S = SEG[seg];
-    const m = model(seg, bill);
+    const m = model(seg, bill, { rate });
     $('billOut').textContent = peso(bill);
     range.style.setProperty('--pct', (range.value / 10) + '%');
+    $('rPct').textContent = `That is ${Math.round(m.pct * 100)}% off the whole bill. The ${Math.round(S.disc * 100)}% discount applies to the solar kWh.`;
     range.setAttribute('aria-valuetext', peso(bill) + ' per month');
     $('billMin').textContent = pesoShort(S.bill[0]);
     $('billMax').textContent = pesoShort(S.bill[1]);
@@ -121,12 +100,12 @@
     $('rGrid').textContent = peso(m.grid);
     $('rUs').textContent = peso(m.us);
     $('rKeep').textContent = peso(m.keep);
-    $('rRate').textContent = `at ₱${S.ppa.toFixed(2)}/kWh incl. VAT, ${Math.round(S.disc * 100)}% below the grid`;
+    $('rRate').textContent = `at ₱${m.ppa.toFixed(2)}/kWh incl. VAT, ${Math.round(S.disc * 100)}% below ${m.own ? 'your billed rate' : 'the grid'}`;
     $('rbGrid').style.flexBasis = (m.grid / bill * 100) + '%';
     $('rbUs').style.flexBasis = (m.us / bill * 100) + '%';
     $('rbKeep').style.flexBasis = (m.keep / bill * 100) + '%';
 
-    const kwpTxt = m.kwp >= 1000 ? (m.kwp / 1000).toFixed(2).replace(/0$/, '') + ' MWp' : (S.round < 1 ? m.kwp.toFixed(1) : Math.round(m.kwp)) + ' kWp';
+    const kwpTxt = kwpText(m.kwp, S.round);
     $('mKwp').parentElement.innerHTML = `<span id="mKwp">${kwpTxt.replace(/ (kWp|MWp)$/, '')}</span> ${kwpTxt.endsWith('MWp') ? 'MWp' : 'kWp'} on your roof`;
     $('sYear').textContent = pesoShort(m.keep * 12);
     $('sTermLabel').textContent = `Saved over the ${S.term}-year term`;
@@ -140,8 +119,9 @@
     note.hidden = !msg; note.textContent = msg;
 
     const cta = $('splitCta');
-    const q = new URLSearchParams({ tier: 'ppa', seg, bill: String(bill), kwp: String(Math.round(m.kwp)) });
-    cta.href = '/contact/?' + q.toString();
+    const q = new URLSearchParams({ seg, bill: String(bill) });
+    if (rate) q.set('rate', rate.toFixed(4));
+    cta.href = '/proposal/?' + q.toString();
 
     miniTarget = clamp(m.kwp / S.drawMax, 0.02, 1);
     animateMini();
@@ -155,8 +135,9 @@
     } else if (tear) tear.classList.add('torn');
   }
 
-  function setSeg(s, keepBill) {
+  function setSeg(s, keepBill, keepRate) {
     seg = s;
+    if (!keepRate) rate = null;
     segBtns.forEach(b => b.setAttribute('aria-checked', String(b.dataset.seg === s)));
     if (!keepBill) bill = SEG[s].bill[2];
     range.value = toPos(bill, s);
@@ -183,6 +164,12 @@
     segBtns.forEach(b => b.addEventListener('click', fixTabs));
 
     setSeg('commercial');
+
+    window.BillReader.mount($('billRead'), (r) => {
+      bill = r.amount; rate = r.rate;
+      setSeg(r.seg, true, true);
+      fixTabs();
+    });
 
     /* Sample-roof cards feed the splitter */
     document.querySelectorAll('[data-try]').forEach(btn => {

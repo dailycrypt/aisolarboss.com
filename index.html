@@ -10,6 +10,7 @@
   <meta property="og:description" content="Rooftop solar PPA: ₱0 upfront, pay per kWh 25% below your utility rate, own the plant after the term. Split your bill in 10 seconds.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aisolarboss.com/">
+  <link rel="canonical" href="https://aisolarboss.com/">
   <meta name="theme-color" content="#0B0C0E">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23FFB300'/%3E%3Ccircle cx='13' cy='13' r='4' fill='%23FFD873'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -17,7 +18,7 @@
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/main.css">
-  <link rel="stylesheet" href="/assets/css/ppa.css">
+  <link rel="stylesheet" href="/assets/css/ppa.css?v=20261226">
 </head>
 <body class="page-ppa">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +36,7 @@
         <li><a href="/pricing/">Audits</a></li>
         <li><a href="/work/">Work</a></li>
         <li><a href="/guide/">Guide</a></li>
-        <li class="nav-cta"><a href="/contact/?tier=ppa" class="btn btn-solid" data-magnetic>Get my roof quote</a></li>
+        <li class="nav-cta"><a href="/proposal/" class="btn btn-solid" data-magnetic>Get my proposal</a></li>
       </ul>
     </nav>
   </header>
@@ -56,6 +57,7 @@
               <a href="#split" class="btn btn-solid btn-lg" data-magnetic>Split my bill <span class="arrow" aria-hidden="true">→</span></a>
               <a href="#deal" class="btn btn-ghost btn-lg" data-magnetic>How the deal works</a>
             </div>
+            <p class="roof-fine">The discount is on the solar kWh, usually about a third of what a business uses. The rest of your power still comes from the grid.</p>
           </div>
 
           <p class="roof-line roof-line--b" data-win="0.3,0.64" aria-hidden="true">Every panel you see is <em>financed, installed, insured and maintained by us.</em></p>
@@ -65,7 +67,7 @@
         <dl class="roof-hud" aria-hidden="true">
           <div><dt>Array</dt><dd><span id="hudKwp">0</span> kWp</dd></div>
           <div><dt>Upfront</dt><dd>₱0</dd></div>
-          <div><dt>Your rate</dt><dd class="hot">−25%</dd></div>
+          <div><dt>Solar rate</dt><dd class="hot">−25%</dd></div>
         </dl>
       </div>
     </section>
@@ -119,6 +121,12 @@
               <output class="bill-out" id="billOut" for="billRange">₱1,200,000</output>
               <input type="range" id="billRange" min="0" max="1000" step="1" value="500" aria-describedby="billHint">
               <div class="bill-ticks" id="billHint"><span id="billMin">₱150K</span><span id="billMax">₱10M</span></div>
+              <div class="bill-read" id="billRead">
+                <button type="button" class="btn btn-ghost">Read it from my bill</button>
+                <input type="file" accept="image/*,application/pdf" hidden aria-label="Electricity bill, photo or PDF">
+                <p class="bill-read-hint">Photo or PDF. AI reads the total and kWh. We don't save the file.</p>
+                <p class="bill-read-out" role="status" hidden></p>
+              </div>
             </div>
 
             <div class="receipt" aria-live="polite">
@@ -140,6 +148,7 @@
                   <span><i class="sw sw-keep"></i>Yours to keep, every month</span>
                   <b id="rKeep">₱0</b>
                 </div>
+                <p class="tear-note" id="rPct"></p>
               </div>
             </div>
           </div>
@@ -157,7 +166,7 @@
               <div class="wide"><dt>Then</dt><dd class="small" id="sThen">From year 11 the plant is yours, and so is every kWh it makes.</dd></div>
             </dl>
             <p class="split-note" id="sNote" hidden></p>
-            <a href="/contact/?tier=ppa" class="btn btn-solid btn-lg split-cta" id="splitCta" data-magnetic>Claim my roof assessment <span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/proposal/" class="btn btn-solid btn-lg split-cta" id="splitCta" data-magnetic>Get my PPA proposal (PDF) <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
 
@@ -211,7 +220,7 @@
       <div class="roofs-stage">
         <div class="container roofs-head">
           <h2 class="h2" id="roofsTitle">Four roofs, four contracts.</h2>
-          <p class="lead">Sample projects from our model, grid-tied with net metering. Tap one to run it through the splitter.</p>
+          <p class="lead">Sample projects from our model, grid-tied, with net metering where the site qualifies. Tap one to run it through the splitter.</p>
         </div>
         <div class="roofs-track" id="roofsTrack">
           <article class="roof-card">
@@ -281,7 +290,7 @@
           <li class="reveal"><b>One price per kWh.</b> Written into the PPA, 25% below your utility rate (15% for homes), rising 2% a year. No other fees.</li>
           <li class="reveal"><b>Fixed-price build.</b> Our EPC partner works to a fixed price with penalties. Overruns are our problem.</li>
           <li class="reveal"><b>Monitored every hour.</b> Generation, downtime and warranty claims are tracked and handled by us.</li>
-          <li class="reveal"><b>Net metering handled.</b> We file it. Exported kWh are credited to you.</li>
+          <li class="reveal"><b>Net metering handled.</b> Where your site qualifies, we file it. Exported kWh are credited to you.</li>
           <li class="reveal"><b>The plant becomes yours.</b> Title transfers at the end of the term: year 10 for businesses, year 15 for homes.</li>
         </ol>
       </div>
@@ -340,7 +349,7 @@
   </main>
 
   <!-- Sticky mobile action -->
-  <a href="/contact/?tier=ppa" class="dock-cta" id="dockCta">Get my roof quote <span aria-hidden="true">→</span></a>
+  <a href="/proposal/" class="dock-cta" id="dockCta">Get my proposal <span aria-hidden="true">→</span></a>
 
   <!-- ============ FOOTER ============ -->
   <footer class="site-foot">
@@ -354,6 +363,7 @@
           <h4>Solar PPA</h4>
           <ul>
             <li><a href="#split">Split my bill</a></li>
+            <li><a href="/proposal/">Get a proposal</a></li>
             <li><a href="#deal">How it works</a></li>
             <li><a href="#roofs">Sample roofs</a></li>
             <li><a href="/contact/?tier=capital">Capital partners</a></li>
@@ -389,6 +399,8 @@
   <script defer src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
   <script defer src="/assets/js/main.js"></script>
   <script defer src="/assets/js/roof.js"></script>
-  <script defer src="/assets/js/ppa.js"></script>
+  <script defer src="/assets/js/ppa-model.js?v=20261226"></script>
+  <script defer src="/assets/js/bill-reader.js?v=20261226"></script>
+  <script defer src="/assets/js/ppa.js?v=20261226"></script>
 </body>
 </html>

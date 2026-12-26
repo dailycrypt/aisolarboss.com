@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>document.documentElement.classList.add('js')</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get your rooftop solar PPA proposal · AI Solar Boss</title>
+  <meta name="description" content="Enter your power bill and roof details and download an indicative rooftop solar PPA proposal: plant size, rate per kWh and year-by-year savings.">
+  <link rel="canonical" href="https://aisolarboss.com/proposal/">
+  <meta name="theme-color" content="#0B0C0E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23FFB300'/%3E%3Ccircle cx='13' cy='13' r='4' fill='%23FFD873'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/ppa.css?v=20261226">
+</head>
+<body class="page-proposal">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-head" id="siteHead">
+    <nav class="nav container" aria-label="Primary">
+      <a href="/" class="brand" aria-label="AI Solar Boss — home">
+        <span class="brand-mark" aria-hidden="true"></span>AI&nbsp;SOLAR<em>BOSS</em>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="navMenu">Menu</button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="/#split">Solar PPA</a></li>
+        <li><a href="/work/">Work</a></li>
+        <li><a href="/pricing/">Pricing</a></li>
+        <li><a href="/guide/">Guide</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li class="nav-cta"><a href="/contact/" class="btn btn-solid" data-magnetic>Book an audit</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero container">
+      <span class="label">PPA proposal</span>
+      <h1 class="h1">Your roof, in writing.</h1>
+      <p class="lead">Three short steps. You get a two-page PDF with your plant size, your rate per kWh and your savings for every year of the term.</p>
+    </section>
+
+    <div class="container prop-grid">
+      <div>
+        <form class="prop-form" id="propForm">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <fieldset>
+            <legend>1. Your power</legend>
+            <div class="seg" role="radiogroup" aria-label="Type of site">
+              <button type="button" role="radio" aria-checked="false" data-seg="home">Home<small>15-yr term</small></button>
+              <button type="button" role="radio" aria-checked="true" data-seg="commercial">Commercial<small>10-yr term</small></button>
+              <button type="button" role="radio" aria-checked="false" data-seg="industrial">Industrial<small>10-yr term</small></button>
+            </div>
+            <div class="bill-read" id="billRead">
+              <button type="button" class="btn btn-ghost">Read it from my bill</button>
+              <input type="file" accept="image/*,application/pdf" hidden aria-label="Electricity bill, photo or PDF">
+              <p class="bill-read-hint">Photo or PDF. AI reads the total and kWh. We don't save the file.</p>
+              <p class="bill-read-out" role="status" hidden></p>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="p-bill">Monthly bill (₱)</label>
+                <input id="p-bill" type="number" inputmode="decimal" min="1000" max="500000000" step="any" required>
+              </div>
+              <div class="field">
+                <label for="p-kwh">Monthly kWh (optional)</label>
+                <input id="p-kwh" type="number" inputmode="decimal" min="1" step="any" placeholder="From your bill">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Your roof</legend>
+            <div class="form-row">
+              <div class="field">
+                <label for="p-own">Who owns the building?</label>
+                <select id="p-own" name="roof_ownership" required>
+                  <option value="">Choose one</option>
+                  <option value="own">We own it</option>
+                  <option value="lease">We lease it</option>
+                  <option value="unsure">Not sure</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="p-load">When do you use most power?</label>
+                <select id="p-load" name="load_profile" required>
+                  <option value="">Choose one</option>
+                  <option value="day">Mostly daytime</option>
+                  <option value="always">Day and night</option>
+                  <option value="night">Mostly at night</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="p-area">Usable roof area in m² (optional)</label>
+              <input id="p-area" type="number" inputmode="decimal" min="1" max="1000000" step="any">
+              <small>If you add it, we keep the plant within what the roof can hold.</small>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. Who it's for</legend>
+            <div class="form-row">
+              <div class="field"><label for="p-name">Name</label><input id="p-name" name="name" required maxlength="120" autocomplete="name"></div>
+              <div class="field"><label for="p-company">Company or site</label><input id="p-company" name="company" required maxlength="160" autocomplete="organization"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="p-email">Email</label><input id="p-email" name="email" type="email" required maxlength="200" autocomplete="email"></div>
+              <div class="field"><label for="p-phone">Mobile (optional)</label><input id="p-phone" name="phone" type="tel" maxlength="40" autocomplete="tel"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="p-date">Request a 20-min call (optional)</label><input id="p-date" name="call_date" type="date"></div>
+              <div class="field">
+                <label for="p-window">Best time</label>
+                <select id="p-window" name="call_window">
+                  <option value="morning">Morning, 9 to 12</option>
+                  <option value="afternoon">Afternoon, 1 to 5</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-solid btn-lg" id="propSubmit" style="justify-content:center">Create my proposal (PDF)</button>
+            <p class="form-fine" style="font-size:.86rem;color:var(--cream-dim)">We save the details you enter here so we can follow up on your proposal. A call slot is a request until we confirm it by email.</p>
+            <p class="prop-error" id="propError" role="alert" hidden style="color:var(--ember)"></p>
+          </fieldset>
+        </form>
+
+        <div class="prop-done" id="propDone" tabindex="-1" hidden>
+          <h2 class="h2">Your proposal is ready.</h2>
+          <p class="lead" id="propDoneText"></p>
+          <button type="button" class="btn btn-solid btn-lg" id="propDownload">Download the PDF</button>
+          <button type="button" class="btn btn-ghost" id="propAgain">Change the details</button>
+        </div>
+      </div>
+
+      <aside class="prop-sheet" aria-label="Proposal preview">
+        <div class="mini-roof">
+          <canvas id="roofMini" role="img" aria-label="Drawing of a roof filled with the plant in this proposal"></canvas>
+        </div>
+        <div class="prop-body">
+          <h2 id="vTitle"></h2>
+          <div class="receipt-bar" aria-hidden="true">
+            <span class="rb rb-grid" id="vbGrid"></span><span class="rb rb-us" id="vbUs"></span><span class="rb rb-keep" id="vbKeep"></span>
+          </div>
+          <div class="prop-key"><span><i class="sw sw-grid"></i>Grid</span><span><i class="sw sw-us"></i>Solar</span><span><i class="sw sw-keep"></i>You keep</span></div>
+          <dl class="prop-terms">
+            <div><dt>Upfront cost</dt><dd>₱0</dd></div>
+            <div><dt>Your solar rate, year 1</dt><dd id="vPpa"></dd></div>
+            <div><dt id="vUtilLabel"></dt><dd id="vUtil"></dd></div>
+            <div><dt>You keep, per month</dt><dd id="vKeep"></dd></div>
+            <div><dt id="vTermLabel"></dt><dd id="vTerm"></dd></div>
+          </dl>
+          <p class="prop-warn" id="vWarn" hidden></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="/" class="brand"><span class="brand-mark" aria-hidden="true"></span>AI&nbsp;SOLAR<em>BOSS</em></a>
+          <p>AI-powered energy audits, bankable solar design, and always-on optimization. Engineering-grade, standards-aligned, allergic to fluff.</p>
+        </div>
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/work/">Work</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+            <li><a href="/guide/">Guide</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Engagements</h4>
+          <ul>
+            <li><a href="/pricing/#recon">Recon</a></li>
+            <li><a href="/pricing/#blueprint">Blueprint</a></li>
+            <li><a href="/pricing/#command">Command</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Direct</h4>
+          <ul>
+            <li><a href="mailto:hello@aisolarboss.com">hello@aisolarboss.com</a></li>
+            <li><a href="/contact/">Book a strategy call</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-fine">
+        <span>© <span id="year">2026</span> AI Solar Boss. All rights reserved.</span>
+        <span>ASHRAE 211 · RA 11285 · ISO 50001 · ISO 42001 · IEC 62446</span>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script defer src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/roof.js"></script>
+  <script defer src="/assets/js/ppa-model.js?v=20261226"></script>
+  <script defer src="/assets/js/bill-reader.js?v=20261226"></script>
+  <script defer src="/assets/js/proposal-pdf.js?v=20261226"></script>
+  <script defer src="/assets/js/proposal.js?v=20261226"></script>
+</body>
+</html>
