@@ -37,8 +37,8 @@
 
   /* First two pages, stacked: the total is on one of them */
   async function pdfToJpeg(file) {
-    const lib = await import('/assets/vendor/pdfjs/pdf.min.mjs');
-    lib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdfjs/pdf.worker.min.mjs';
+    const lib = await import('/assets/vendor/pdfjs/pdf.min.js');
+    lib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdfjs/pdf.worker.min.js';
     const task = lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false });
     const doc = await task.promise;
     try {
